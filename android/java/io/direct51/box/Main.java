@@ -45,7 +45,7 @@ public final class Main extends Activity {
         delay=Math.max(1,Math.min(3,getSharedPreferences("receiver",0).getInt("buffer",2)));
         ScrollView root=new ScrollView(this);root.setBackgroundColor(0xff0b1622);
         panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(px(36),px(23),px(36),px(25));root.addView(panel);
-        line("Direct 5.1  v1.1",28,0xff9ce6d4).setTypeface(Typeface.DEFAULT_BOLD);
+        line("Direct 5.1  v1.2",28,0xff9ce6d4).setTypeface(Typeface.DEFAULT_BOLD);
         addr=line("Looking up LAN address...",18,Color.WHITE);
         key=line("Choose Show key when pairing your PC.",16,0xffbdd0df);key.setTypeface(Typeface.MONOSPACE);
         LinearLayout row=new LinearLayout(this);panel.addView(row);

@@ -36,7 +36,7 @@ func ask(q string) string {
 }
 func main() {
 	runtime.LockOSThread()
-	fmt.Println("\n  DIRECT 5.1 v1.1.1   /   PC to optical audio\n  Local network only    48 kHz    Dolby Digital 448 kbps")
+	fmt.Println("\n  DIRECT 5.1 v1.2   /   PC to optical audio\n  Local network only    48 kHz    Dolby Digital 640 kbps")
 	if len(os.Args) > 1 && os.Args[1] == "--self-test" {
 		if e := self(); e != nil {
 			fmt.Println(e)
@@ -293,7 +293,7 @@ func waveHeader(format string, rate int, layout string) []byte {
 	return b.Bytes()
 }
 func encoderArgs() []string {
-	return []string{"-hide_banner", "-loglevel", "error", "-nostdin", "-probesize", "32", "-analyzeduration", "0", "-f", "wav", "-ignore_length", "1", "-max_size", "6144", "-i", "pipe:0", "-filter_threads", "1", "-c:a", "ac3", "-b:a", "448k", "-ar", "48000", "-flush_packets", "1", "-f", "ac3", "pipe:1"}
+	return []string{"-hide_banner", "-loglevel", "error", "-nostdin", "-probesize", "32", "-analyzeduration", "0", "-f", "wav", "-ignore_length", "1", "-max_size", "6144", "-i", "pipe:0", "-filter_threads", "1", "-c:a", "ac3", "-b:a", "640k", "-ar", "48000", "-flush_packets", "1", "-f", "ac3", "pipe:1"}
 }
 func self() error {
 	if !valid(silence) || len(clip)%size != 0 {

@@ -11,10 +11,10 @@ public class Peer{
    t.setDaemon(true);t.start();
    System.out.println("READY");
    long start=System.nanoTime();int n=0;
-   while(n<sample.length/1792){
+   while(n<sample.length/2560){
     if((System.nanoTime()-start)>80000000000L)throw new IOException("timeout at "+n);
     Wire.Audio frame=w.next();if(frame==null)continue;
-    if(!Arrays.equals(frame.bytes,Arrays.copyOfRange(sample,n*1792,(n+1)*1792)))throw new IOException("corrupt or missing frame "+n+" seq "+frame.seq);
+    if(!Arrays.equals(frame.bytes,Arrays.copyOfRange(sample,n*2560,(n+1)*2560)))throw new IOException("corrupt or missing frame "+n+" seq "+frame.seq);
     recv.write(frame.bytes);
     for(short x:Wire.iec(frame.bytes)){iec.write(x);iec.write(x>>>8);}
     w.written(frame);n++;

@@ -80,13 +80,13 @@ func TestPeer(t *testing.T) {
 	defer l.conn.Close()
 	// First sample arrives in reverse fragment order, with a tampered copy, a duplicate and an incomplete next frame.
 	packet := func(counter uint32) []byte {
-		p := make([]byte, 20, 932)
+		p := make([]byte, 20, 1316)
 		copy(p, l.salt)
 		order.PutUint32(p[16:], counter)
 		nonce := make([]byte, 12)
 		copy(nonce[8:], p[16:])
-		off := int(counter%2) * 896
-		return l.box.Seal(p, nonce, clip[off:off+896], p[:20])
+		off := int(counter%2) * 1280
+		return l.box.Seal(p, nonce, clip[off:off+1280], p[:20])
 	}
 	bad := packet(1)
 	bad[23] ^= 1

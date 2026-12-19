@@ -15,7 +15,7 @@ public final class Wire implements Closeable {
     private final Set<String> used=new HashSet<>();
     private final TreeMap<Integer,Slot> queue=new TreeMap<>();
     private static final class Slot {
-        final byte[] frame=new byte[1792];
+        final byte[] frame=new byte[2560];
         int mask;
     }
     private byte[] salt,key;
@@ -42,7 +42,7 @@ public final class Wire implements Closeable {
     }
     private long lastHello;
     public void receive()throws IOException,GeneralSecurityException{
-        byte[] buf=new byte[1200]; DatagramPacket p=new DatagramPacket(buf,buf.length);
+        byte[] buf=new byte[1500]; DatagramPacket p=new DatagramPacket(buf,buf.length);
         while(!closed){
             p.setLength(buf.length);
             try{socket.receive(p);}catch(SocketTimeoutException timeout){continue;}
@@ -55,7 +55,7 @@ public final class Wire implements Closeable {
                 byte[] reply=ByteBuffer.allocate(52).put(head).put(mac(pair,head,Arrays.copyOfRange(buf,4,20))).array();
                 socket.send(new DatagramPacket(reply,52,p.getSocketAddress()));continue;
             }
-            if(n!=932){bad++;continue;}
+            if(n!=1316){bad++;continue;}
             try{accept(buf,p.getSocketAddress());}catch(GeneralSecurityException|IllegalArgumentException invalid){bad++;}
         }
     }
@@ -70,7 +70,7 @@ public final class Wire implements Closeable {
         Cipher c=Cipher.getInstance("AES/GCM/NoPadding");
         byte[] nonce=ByteBuffer.allocate(12).putInt(8,counter).array();
         c.init(Cipher.DECRYPT_MODE,new SecretKeySpec(k,"AES"),new GCMParameterSpec(128,nonce));
-        c.updateAAD(b,0,20);byte[] plain=c.doFinal(b,20,912);
+        c.updateAAD(b,0,20);byte[] plain=c.doFinal(b,20,1296);
         int seq=counter>>>1, part=counter&1;
         synchronized(this){
             if(fresh){
@@ -91,7 +91,7 @@ public final class Wire implements Closeable {
             }
             Slot s=queue.get(seq);if(s==null){s=new Slot();queue.put(seq,s);}
             if((s.mask&(1<<part))!=0){duplicate++;return;}
-            System.arraycopy(plain,0,s.frame,part*896,896);s.mask|=1<<part;
+            System.arraycopy(plain,0,s.frame,part*1280,1280);s.mask|=1<<part;
             last=System.nanoTime();notifyAll();
         }
     }
@@ -112,7 +112,7 @@ public final class Wire implements Closeable {
                 queue.remove(cursor++);lost++;continue;
             }
             queue.remove(cursor);int index=cursor++;priming=false;
-            if(s.frame[0]!=11||s.frame[1]!=119||s.frame[4]!=30||(s.frame[6]&225)!=225){bad++;continue;}
+            if(s.frame[0]!=11||s.frame[1]!=119||s.frame[4]!=36||(s.frame[6]&225)!=225){bad++;continue;}
             return new Audio(index,s.frame,key,session);
         }return null;
     }

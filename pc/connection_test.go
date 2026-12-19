@@ -30,7 +30,7 @@ func TestIdleReconnect(t *testing.T) {
 	ready := make(chan struct{})
 	go func() {
 		defer close(ready)
-		buf := make([]byte, 1200)
+		buf := make([]byte, 1500)
 		for {
 			n, addr, e := c.ReadFromUDP(buf)
 			if e != nil {
@@ -44,7 +44,7 @@ func TestIdleReconnect(t *testing.T) {
 				hellos.Add(1)
 				continue
 			}
-			if n != 932 {
+			if n != 1316 {
 				continue
 			}
 			session := mac(key, []byte("link"), ep, buf[:16])
@@ -58,9 +58,9 @@ func TestIdleReconnect(t *testing.T) {
 			}
 			seq := order.Uint32(buf[16:20])
 			if seq%2 == 0 {
-				if bytes.Equal(data, silence[:896]) {
+				if bytes.Equal(data, silence[:1280]) {
 					silences.Add(1)
-				} else if bytes.Equal(data, clip[:896]) {
+				} else if bytes.Equal(data, clip[:1280]) {
 					real.Add(1)
 				}
 			}

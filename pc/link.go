@@ -17,7 +17,7 @@ import (
 )
 
 const port = 45151
-const size = 1792
+const size = 2560
 
 var order = binary.BigEndian
 
@@ -122,22 +122,22 @@ func (l *Link) feedback() {
 	}
 }
 func valid(b []byte) bool {
-	return len(b) == size && bytes.Equal(b[:2], []byte{11, 119}) && b[4] == 30 && b[6]&0xe1 == 0xe1
+	return len(b) == size && bytes.Equal(b[:2], []byte{11, 119}) && b[4] == 36 && b[6]&0xe1 == 0xe1
 }
 func (l *Link) send(b []byte) error {
 	if !valid(b) {
-		return fmt.Errorf("invalid AC3 frame, expected 48 kHz 5.1 at 448 kbps")
+		return fmt.Errorf("invalid AC3 frame, expected 48 kHz 5.1 at 640 kbps")
 	}
 	if l.seq >= 0x3fffffff {
 		return errors.New("restart session")
 	}
 	for i := 0; i < 2; i++ {
-		p := make([]byte, 20, 932)
+		p := make([]byte, 20, 1316)
 		copy(p, l.salt)
 		order.PutUint32(p[16:], 2*l.seq+uint32(i))
 		nonce := make([]byte, 12)
 		copy(nonce[8:], p[16:])
-		p = l.box.Seal(p, nonce, b[i*896:(i+1)*896], p[:20])
+		p = l.box.Seal(p, nonce, b[i*1280:(i+1)*1280], p[:20])
 		if _, e := l.conn.Write(p); e != nil {
 			return e
 		}

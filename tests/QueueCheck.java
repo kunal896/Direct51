@@ -34,7 +34,7 @@ public class QueueCheck {
                 c.init(Cipher.ENCRYPT_MODE,new SecretKeySpec(key,"AES"),
                     new GCMParameterSpec(128,ByteBuffer.allocate(12).putInt(8,part).array()));
                 c.updateAAD(h);
-                send(ByteBuffer.allocate(932).put(h).put(c.doFinal(sample,i*896,896)).array());
+                send(ByteBuffer.allocate(1316).put(h).put(c.doFinal(sample,i*1280,1280)).array());
             }
         }
     }

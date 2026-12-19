@@ -20,9 +20,9 @@ def encode(samples, dest):
     subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
         "-f", "s16le", "-ar", str(RATE), "-ac", "6", "-channel_layout", "5.1(side)",
-        "-i", "pipe:0", "-c:a", "ac3", "-b:a", "448k", "-f", "ac3", str(dest)
+        "-i", "pipe:0", "-c:a", "ac3", "-b:a", "640k", "-f", "ac3", str(dest)
     ], input=samples.tobytes(), check=True)
-    expected = len(samples) // (6 * FRAME) * 1792
+    expected = len(samples) // (6 * FRAME) * 2560
     if dest.stat().st_size != expected:
         raise RuntimeError(f"Unexpected AC3 length in {dest}")
 

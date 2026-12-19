@@ -20,7 +20,7 @@ public final class Playback extends Service {
     static String report(){
         Wire w=current;
         if(w==null)return status;
-        return (useIEC?"IEC 61937":"RAW AC3")+"   /   5.1   /   48 kHz   /   448 kbps\n"+status+"  "+w.client+"\n"+
+        return (useIEC?"IEC 61937":"RAW AC3")+"   /   5.1   /   48 kHz   /   640 kbps\n"+status+"  "+w.client+"\n"+
             "Written "+w.writes+"    Queued "+w.depth()+"    Lost "+w.lost+"    Invalid "+w.bad+"    Underruns "+underruns+"\n"+route;
     }
     @Override public void onCreate(){
@@ -54,7 +54,7 @@ public final class Playback extends Service {
     }
     private AudioTrack open(boolean iec){
         int fmt=iec?AudioFormat.ENCODING_IEC61937:AudioFormat.ENCODING_AC3;
-        int frame=iec?6144:1792;RuntimeException last=null;
+        int frame=iec?6144:2560;RuntimeException last=null;
         for(int mask:iec?new int[]{12}:new int[]{252,12}){
             AudioTrack t=null;
             try{
