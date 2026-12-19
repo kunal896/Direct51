@@ -1,0 +1,32 @@
+# Generated builds and release attachments
+/android/build/
+/dist/
+*.exe
+*.apk
+*.idsig
+*.zip
+*.class
+*.dex
+
+# Credentials, signing material and local data
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+*.pfx
+.env
+.env.*
+password.txt
+pair.bin
+*private-signing*
+*.log
+*.tmp
+received.ac3
+received.iec
+
+# Local toolchain / IDE
+.idea/
+.vscode/
+__pycache__/
+.DS_Store
